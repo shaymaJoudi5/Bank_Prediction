@@ -23,26 +23,35 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-@st.cache_resource
-def charger_modele():
-    return joblib.load(MODEL_PATH)
+# ------------------------------------------------------------
+# 3. CHARGEMENT DU MODELE
+# ------------------------------------------------------------
+
+BASE_DIR = Path(__file__).resolve().parent
+MODEL_PATH = BASE_DIR / "modele_bank_marketing.joblib"
 
 # --- Temporary debug (remove later) ---
 st.write("### Debug model loading")
-st.write("Looking for file at:", MODEL_PATH)
+st.write("Looking for file at:", str(MODEL_PATH))
 st.write("File exists?", MODEL_PATH.exists())
 
 if MODEL_PATH.exists():
     st.write("File size (bytes):", MODEL_PATH.stat().st_size)
-    paquet = charger_modele()
-    st.write("Type of loaded object:", type(paquet))
-    if isinstance(paquet, dict):
-        st.write("Keys found:", list(paquet.keys()))
-    else:
-        st.write("Content preview:", str(paquet)[:500])
+    
+    try:
+        paquet = joblib.load(MODEL_PATH)
+        st.write("Type of loaded object:", type(paquet))
+        
+        if isinstance(paquet, dict):
+            st.write("Keys found:", list(paquet.keys()))
+        else:
+            st.write("Content preview:", str(paquet)[:500])
+    except Exception as e:
+        st.error(f"Error while loading: {e}")
 else:
     st.error("Model file not found!")
-st.stop()   # stop here for now
+
+st.stop()   # stop here so we can see the debug info
 
 # Palette
 PRIMARY = "#1E3A5F"
