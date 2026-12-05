@@ -4,14 +4,20 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 import matplotlib.pyplot as plt
+from pathlib import Path
 
 st.set_page_config(page_title="Bank Marketing", layout="wide")
 
+
+BASE_DIR = Path(__file__).resolve().parent
+MODEL_PATH = BASE_DIR / "modele_bank_marketing.joblib"
+
 @st.cache_resource
 def charger():
-    return joblib.load("modele_bank_marketing.joblib")
+    return joblib.load(MODEL_PATH)
 
 paquet = charger()
+
 modele, seuil_defaut = paquet["pipeline"], paquet["seuil"]
 cols, modalites, plages = paquet["colonnes_modele"], paquet["modalites"], paquet["plages"]
 
