@@ -1,6 +1,0 @@
-age,job,marital,education,default,balance,housing,loan,contact,day,month,duration,campaign,pdays,previous,poutcome
-40,blue-collar,married,secondary,no,580,yes,no,unknown,16,may,192,1,-1,0,unknown
-47,services,single,secondary,no,3644,no,no,unknown,9,jun,83,2,-1,0,unknown
-25,student,single,tertiary,no,538,yes,no,cellular,20,apr,226,1,-1,0,unknown
-42,management,married,tertiary,no,1773,no,no,cellular,9,apr,311,1,336,1,failure
-56,management,married,tertiary,no,217,no,yes,cellular,21,jul,121,2,-1,0,unknown
