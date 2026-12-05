@@ -193,7 +193,10 @@ modalites = paquet["modalites"]
 bornes = paquet["bornes"]  # [min, max, median]
 versions = paquet.get("versions", {})
 
+paquet = charger_modele()
 
+st.write("Keys found in the joblib file:")
+st.write(list(paquet.keys()) if isinstance(paquet, dict) else type(paquet))
 # ------------------------------------------------------------
 # 4. FONCTIONS UTILITAIRES
 # ------------------------------------------------------------
@@ -1032,6 +1035,8 @@ with onglets[5]:
             """,
             unsafe_allow_html=True,
         )
+
+
 
 
 # ------------------------------------------------------------
