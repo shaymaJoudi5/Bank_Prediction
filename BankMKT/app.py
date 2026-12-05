@@ -1011,6 +1011,59 @@ with onglets[4]:
             except Exception as e:
                 st.error(f"Erreur de lecture du fichier : {e}")
 
+# Évaluation indépendante sur le jeu de test
+
+test = lire_csv("predictions_test.csv")
+
+if test is not None:
+
+    st.subheader("Évaluation sur le jeu de test indépendant")
+
+    y_true = test["y_reel"]
+    y_pred = test["prediction"]
+    scores = test["score_souscription"]
+
+    from sklearn.metrics import (
+        accuracy_score,
+        precision_score,
+        recall_score,
+        f1_score,
+        roc_auc_score,
+        average_precision_score,
+        confusion_matrix
+    )
+
+    a, b, c, d = st.columns(4)
+
+    a.metric("Accuracy", f"{accuracy_score(y_true, y_pred):.2%}")
+    b.metric("Precision", f"{precision_score(y_true, y_pred):.2%}")
+    c.metric("Recall", f"{recall_score(y_true, y_pred):.2%}")
+    d.metric("F1-score", f"{f1_score(y_true, y_pred):.2%}")
+
+    st.metric(
+        "PR-AUC",
+        f"{average_precision_score(y_true, scores):.3f}"
+    )
+
+    st.subheader("Matrice de confusion")
+
+    cm = confusion_matrix(y_true, y_pred)
+
+    fig, ax = plt.subplots(figsize=(6, 4))
+
+    from sklearn.metrics import ConfusionMatrixDisplay
+
+    ConfusionMatrixDisplay(
+        cm,
+        display_labels=["No", "Yes"]
+    ).plot(ax=ax, cmap="Blues", colorbar=False)
+
+    st.pyplot(fig)
+
+else:
+    st.warning("Fichier predictions_test.csv introuvable.")
+
+
 
 # ============================================================
 # ONGLET 6 : METHODOLOGIE ET LIMITES
